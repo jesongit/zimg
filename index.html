@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="粥粥图床 - 简单的图片展示网站">
+    <title>粥粥图床</title>
+    <style>
+        /* ==================== 全局样式 ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* ==================== 头部样式 ==================== */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* ==================== 瀑布流容器 - 核心实现 ==================== */
+        .waterfall-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+
+            /* CSS Columns 瀑布流布局 */
+            column-count: 4;
+            column-gap: 16px;
+        }
+
+        /* ==================== 瀑布流项样式 ==================== */
+        .waterfall-item {
+            break-inside: avoid; /* 防止图片被截断 */
+            margin-bottom: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .waterfall-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .waterfall-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .waterfall-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ==================== 响应式设计 ==================== */
+        @media (max-width: 1200px) {
+            .waterfall-container {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .waterfall-container {
+                column-count: 2;
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .waterfall-container {
+                column-count: 1;
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ==================== 底部样式 ==================== */
+        footer {
+            background: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        #icp {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        /* ==================== 图片加载动画 ==================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .waterfall-item {
+            animation: fadeIn 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header>
+        <h1>粥粥图床</h1>
+    </header>
+
+    <!-- 瀑布流容器 -->
+    <main class="waterfall-container">
+        <!-- 示例图片项 - 主人可以将图片放入 data 目录，然后按照以下格式添加 -->
+        <!-- 示例 1 -->
+        <div class="waterfall-item">
+            <img
+                src="data/test.jpeg"
+                alt="图片展示"
+                loading="lazy"
+                onerror="this.parentElement.style.display='none'"
+            >
+        </div>
+
+        <!-- 示例 2 -->
+        <div class="waterfall-item">
+            <img
+                src="data/test.jpeg"
+                alt="图片展示"
+                loading="lazy"
+                onerror="this.parentElement.style.display='none'"
+            >
+        </div>
+
+        <!-- 示例 3 -->
+        <div class="waterfall-item">
+            <img
+                src="data/test.jpeg"
+                alt="图片展示"
+                loading="lazy"
+                onerror="this.parentElement.style.display='none'"
+            >
+        </div>
+
+        <!-- 示例 4 -->
+        <div class="waterfall-item">
+            <img
+                src="data/test.jpeg"
+                alt="图片展示"
+                loading="lazy"
+                onerror="this.parentElement.style.display='none'"
+            >
+        </div>
+
+        <!-- 示例 5 -->
+        <div class="waterfall-item">
+            <img
+                src="data/test.jpeg"
+                alt="图片展示"
+                loading="lazy"
+                onerror="this.parentElement.style.display='none'"
+            >
+        </div>
+
+        <!-- 示例 6 -->
+        <div class="waterfall-item">
+            <img
+                src="data/test.jpeg"
+                alt="图片展示"
+                loading="lazy"
+                onerror="this.parentElement.style.display='none'"
+            >
+        </div>
+    </main>
+
+    <!-- 底部备案号区域 -->
+    <footer>
+        <p>© 2025 粥粥图床 | <span id="icp"> <a href="https://beian.miit.gov.cn/" target="_blank">{{ICP_NUMBER}}</a></span></p>
+    </footer>
+</body>
+</html>
