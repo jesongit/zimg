@@ -32,8 +32,8 @@ services:
         max-size: "10m"
         max-file: "3"
     # 如果需要挂载配置文件（可选）
-    volumes:
-      - ./data:/usr/share/nginx/html/data:ro  # 只读挂载图片目录
+    # volumes:
+    #  - ./data:/usr/share/nginx/html/data:ro  # 只读挂载图片目录
 
 # 可选：如果需要使用网络
 # networks:
