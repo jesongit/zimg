@@ -1,0 +1,33 @@
+# 粥粥图床 - Git 忽略文件
+
+# 规范工作流目录
+.spec-workflow
+
+# 执行计划目录
+.zcf
+
+# 编辑器和 IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# 日志文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 临时文件
+.DS_Store
+Thumbs.db
+*.tmp
+
+# 备份文件
+*.bak
+*.backup
+
+# 系统文件
+.DS_Store
+Thumbs.db
